@@ -36,7 +36,7 @@ dependencies {
 ```
 
 Versions are auto-bumped on every CI run:
-- branch push → `YY.Q.BUILD-branch` (e.g. `26.2.5-main`)
+- branch push → `YY.Q.SECONDS-branch`, seconds from the quarter start to the commit time in UTC (e.g. `26.4.7038773-main`)
 - tag push (`v*`) → clean semver (`v1.0.0` → `1.0.0`)
 
 The gh-pages branch is published with `keep_files: true`, so old versions
