@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(webp_natives LANGUAGES C CXX)
+project(webp_natives LANGUAGES C CXX OBJC)
 
 if (NOT APPLE)
     message(FATAL_ERROR "webp-natives-macos builds only on macOS.")
@@ -18,7 +18,7 @@ endif()
 option(WEBM_ENABLED "Build the VP9/WebM encode+decode stack (needs vcpkg/libvpx)" ON)
 
 set(WEBP_CORE_NATIVE "${CMAKE_CURRENT_LIST_DIR}/../../../../webp-natives-core/src/native")
-set(WEBP_NATIVE_SOURCES "${WEBP_JNI_SOURCE}")
+set(WEBP_NATIVE_SOURCES "${WEBP_JNI_SOURCE}" "${WEBP_CORE_NATIVE}/clipboard/clipboard_macos.m")
 
 # Per-arch build (host's default). Universal builds (x86_64;arm64) break
 # libwebp 1.6.0's per-file SSE2 flags: the gamma.c sharpyuv reference is
@@ -88,6 +88,7 @@ target_include_directories(webp_natives PRIVATE
 )
 
 target_link_libraries(webp_natives PRIVATE webp webpdemux)
+target_link_libraries(webp_natives PRIVATE "-framework AppKit")
 if (WEBM_ENABLED)
     target_link_libraries(webp_natives PRIVATE webm_static webm_vpx)
 endif()

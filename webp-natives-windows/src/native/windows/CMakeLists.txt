@@ -18,7 +18,7 @@ endif()
 option(WEBM_ENABLED "Build the VP9/WebM encode+decode stack (needs vcpkg/libvpx)" ON)
 
 set(WEBP_CORE_NATIVE "${CMAKE_CURRENT_LIST_DIR}/../../../../webp-natives-core/src/native")
-set(WEBP_NATIVE_SOURCES "${WEBP_JNI_SOURCE}")
+set(WEBP_NATIVE_SOURCES "${WEBP_JNI_SOURCE}" "${WEBP_CORE_NATIVE}/clipboard/clipboard_windows.c")
 
 # Statically link the MSVC C++ runtime (/MT) so the DLL doesn't depend on
 # msvcp140 / vcruntime140 being present on the user's machine. (Pattern

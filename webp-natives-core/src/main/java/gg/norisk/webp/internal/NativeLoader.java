@@ -134,7 +134,7 @@ public final class NativeLoader {
         }
     }
 
-    private static String detectOs() {
+    public static String detectOs() {
         String s = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
         if (s.contains("win")) return "windows";
         if (s.contains("mac") || s.contains("darwin")) return "macos";

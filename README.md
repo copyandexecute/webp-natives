@@ -83,6 +83,21 @@ byte[] custom1 = WebP.encodeLossless(img, custom);
 byte[] custom2 = WebP.encodeLossless(img, new EncodePreset(3, 50f));
 ```
 
+## Clipboard
+
+```java
+import gg.norisk.clipboard.Clipboard;
+
+boolean copied = Clipboard.copyPng(pngBytes);
+```
+
+Puts a picture on the system clipboard. Windows writes `CF_DIBV5` plus the
+registered `PNG` format, macOS writes PNG and TIFF to `NSPasteboard`, both
+through the native library. Linux runs `wl-copy` (Wayland) and falls back to
+`xclip` (X11); both keep serving the clipboard after the JVM exits. Blocking,
+call it off the render thread. `./gradlew :smoke-test:runClipboard` copies a
+test image (and overwrites the current clipboard).
+
 ## Performance
 
 Measured on Win10 amd64, JDK 21, photo-like 3840×2160 test image,

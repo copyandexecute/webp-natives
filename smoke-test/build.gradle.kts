@@ -37,3 +37,10 @@ tasks.register<JavaExec>("runWebm") {
     // encode call; give it headroom independent of the runner's default heap.
     maxHeapSize = "2g"
 }
+
+tasks.register<JavaExec>("runClipboard") {
+    group = "verification"
+    description = "Copies a 320x180 test PNG to the system clipboard (overwrites it)"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass.set("ClipboardSmokeTest")
+}
