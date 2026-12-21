@@ -3,11 +3,11 @@
   <groupId>gg.norisk.webp</groupId>
   <artifactId>core</artifactId>
   <versioning>
-    <latest>26.4.5-main</latest>
-    <release>26.4.5-main</release>
+    <latest>26.4.7038972-main</latest>
+    <release>26.4.7038972-main</release>
     <versions>
-      <version>26.4.5-main</version>
+      <version>26.4.7038972-main</version>
     </versions>
-    <lastUpdated>20261221112334</lastUpdated>
+    <lastUpdated>20261221113616</lastUpdated>
   </versioning>
 </metadata>
