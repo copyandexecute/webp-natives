@@ -1,0 +1,118 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "gg.norisk.webp",
+    "module": "windows",
+    "version": "26.4.5-main",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "gg.norisk.webp",
+          "module": "core",
+          "version": {
+            "requires": "26.4.5-main"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "windows-26.4.5-main.jar",
+          "url": "windows-26.4.5-main.jar",
+          "size": 2228486,
+          "sha512": "2adc3164d11859fc150afaca46f5ea7ae0628a3389078bda596b7f16b0b518328b3a105826431ae0ab078958efb98f7ac6e46703a5d325cf371e0f9cb8432dea",
+          "sha256": "6b0bcbe59940130646dcf1fa85f64776efe4d153d6b8de71011c1943ac3e68d4",
+          "sha1": "421ac4e36ce6416871d3e3bacbeb6360c7da78fa",
+          "md5": "643688799f5e76e9e4ab65cc8ff7460a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "gg.norisk.webp",
+          "module": "core",
+          "version": {
+            "requires": "26.4.5-main"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "windows-26.4.5-main.jar",
+          "url": "windows-26.4.5-main.jar",
+          "size": 2228486,
+          "sha512": "2adc3164d11859fc150afaca46f5ea7ae0628a3389078bda596b7f16b0b518328b3a105826431ae0ab078958efb98f7ac6e46703a5d325cf371e0f9cb8432dea",
+          "sha256": "6b0bcbe59940130646dcf1fa85f64776efe4d153d6b8de71011c1943ac3e68d4",
+          "sha1": "421ac4e36ce6416871d3e3bacbeb6360c7da78fa",
+          "md5": "643688799f5e76e9e4ab65cc8ff7460a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "windows-26.4.5-main-sources.jar",
+          "url": "windows-26.4.5-main-sources.jar",
+          "size": 2228486,
+          "sha512": "2adc3164d11859fc150afaca46f5ea7ae0628a3389078bda596b7f16b0b518328b3a105826431ae0ab078958efb98f7ac6e46703a5d325cf371e0f9cb8432dea",
+          "sha256": "6b0bcbe59940130646dcf1fa85f64776efe4d153d6b8de71011c1943ac3e68d4",
+          "sha1": "421ac4e36ce6416871d3e3bacbeb6360c7da78fa",
+          "md5": "643688799f5e76e9e4ab65cc8ff7460a"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "windows-26.4.5-main-javadoc.jar",
+          "url": "windows-26.4.5-main-javadoc.jar",
+          "size": 261,
+          "sha512": "1487e5a20c9e4d74f298e07c42e96a61be11b7a768c3fbc199ee138cd68e1fc2267d1cfe3f11f288acc05df755315344d052cc5f6f751f126ab4fe1caa5125ea",
+          "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3",
+          "sha1": "2ad14aed781c4a73ed4dbb421966d408a0a06686",
+          "md5": "f43436d6bec321290f6af228ad602604"
+        }
+      ]
+    }
+  ]
+}
