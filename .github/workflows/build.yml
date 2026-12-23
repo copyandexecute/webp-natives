@@ -117,10 +117,12 @@ jobs:
       - name: Smoke-test on an x64 CPU without AVX
         if: ${{ matrix.artifact == 'native-linux-x64' }}
         run: |
-          sudo apt-get install -y qemu-user
           ./gradlew :smoke-test:installDist --no-daemon
-          qemu-x86_64 -cpu Nehalem "$JAVA_HOME/bin/java" -Xint -Djava.awt.headless=true \
-            -cp 'smoke-test/build/install/smoke-test/lib/*' SmokeTest
+          docker run --rm -v "$PWD/smoke-test/build/install/smoke-test/lib:/lib-test:ro" -v "$JAVA_HOME:/jdk:ro" ubuntu:24.04 bash -c '
+            set -e
+            apt-get update -qq
+            apt-get install -y -qq qemu-user
+            qemu-x86_64 -cpu Nehalem /jdk/bin/java -Xint -Djava.awt.headless=true -cp "/lib-test/*" SmokeTest'
         shell: bash
 
       # VP9/WebM end-to-end (encode → .webm → streaming decode → fidelity).
