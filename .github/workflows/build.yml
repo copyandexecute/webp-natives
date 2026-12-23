@@ -114,6 +114,15 @@ jobs:
         run: ./gradlew :smoke-test:run --no-daemon
         shell: bash
 
+      - name: Smoke-test on an x64 CPU without AVX
+        if: ${{ matrix.artifact == 'native-linux-x64' }}
+        run: |
+          sudo apt-get install -y qemu-user
+          ./gradlew :smoke-test:installDist --no-daemon
+          qemu-x86_64 -cpu Nehalem "$JAVA_HOME/bin/java" -Xint -Djava.awt.headless=true \
+            -cp 'smoke-test/build/install/smoke-test/lib/*' SmokeTest
+        shell: bash
+
       # VP9/WebM end-to-end (encode → .webm → streaming decode → fidelity).
       # Skipped on the macos/x64 cross job for the same reason as the WebP
       # smoke-test: the binary targets x86_64 but the runner is arm64.
