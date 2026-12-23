@@ -28,6 +28,11 @@ if (NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
+if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
+    string(APPEND CMAKE_C_FLAGS " -march=x86-64 -mtune=generic")
+    string(APPEND CMAKE_CXX_FLAGS " -march=x86-64 -mtune=generic")
+endif()
+
 # WebM (VP9) deps + sources — libvpx via vcpkg, libwebm via FetchContent.
 if (WEBM_ENABLED)
     include("${CMAKE_CURRENT_LIST_DIR}/../../../../cmake/WebmDeps.cmake")
